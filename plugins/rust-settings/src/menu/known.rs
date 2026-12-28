@@ -123,7 +123,7 @@ pub(super) const KNOWN: &[(&str, &str, &str, &str)] = &[
     ("{57CE581A-0CB6-4266-9CA0-19364C90A0B3}", "Malwarebytes：扫描所选项目", "Malwarebytes: scan the selection", "Malwarebytes: analizza la selezione"),
     ("{F7CAA2A1-67A2-44BB-B20F-202FD8EB1DAB}", "Norton 360：扫描所选项目", "Norton 360: scan the selection", "Norton 360: analizza la selezione"),
     ("{FAD61B3D-699D-49B2-BE16-7F82CB4C59CA}", "Norton：文件智能分析（File Insight）", "Norton: File Insight analysis", "Norton: analisi File Insight"),
-    ("{E8215BEA-3290-4C73-964B-75502B9B41B2}", "Norton：文件粉碎（File Shredder）", "Norton: File Shredder", "Norton: File Shredder"),
+    ("{E8215BEA-3290-4C73-964B-75502B9B41B2}", "Norton：文件粉碎（File Shredder）", "Norton: File Shredder", "Norton: Eliminazione sicura dei file"),
     ("{1C7593CB-C1CC-4BA7-BE52-8EEA47F9CB1D}", "瑞星杀毒：扫描所选项目", "Rising Antivirus: scan the selection", "Rising Antivirus: analizza la selezione"),
     ("{0BB81440-5F42-4480-A5F7-770A6F439FC8}", "IObit Malware Fighter：扫描所选项目", "IObit Malware Fighter: scan the selection", "IObit Malware Fighter: analizza la selezione"),
     ("{B089FE88-FB52-11D3-BDF1-0050DA34150D}", "ESET：使用 ESET 扫描此文件/文件夹", "ESET: scan this file/folder with ESET", "ESET: analizza questo file/cartella con ESET"),
