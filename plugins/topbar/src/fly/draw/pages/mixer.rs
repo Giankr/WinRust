@@ -114,7 +114,7 @@ pub(in crate::fly::draw) unsafe fn paint_mixer(
             tw: "應用程式",
             ko: "앱",
             uk: "Програми",
-            pl: "Aplikacje"
+            pl: "Aplikacje", it: "App"
         );
         text(dc, apps_label, r(20, APPS_LABEL_TOP, w - 20, APPS_LABEL_TOP + 20), pal().dim, DT_LEFT);
 
@@ -148,7 +148,7 @@ pub(in crate::fly::draw) unsafe fn paint_mixer(
                             tw: "正在載入…",
                             ko: "불러오는 중…",
                             uk: "Завантаження…",
-                            pl: "Ładowanie…"
+                            pl: "Ładowanie…", it: "Caricamento…"
                         )
                     } else {
                         t!(
@@ -166,7 +166,7 @@ pub(in crate::fly::draw) unsafe fn paint_mixer(
                             tw: "沒有正在播放音效的應用程式",
                             ko: "소리를 재생 중인 앱이 없습니다",
                             uk: "Немає програм зі звуком",
-                            pl: "Brak aplikacji odtwarzających dźwięk"
+                            pl: "Brak aplikacji odtwarzających dźwięk", it: "Nessuna app sta riproducendo audio"
                         )
                     };
                     text(dc, msg, RECT { left: apps_card.left + sc(16), right: apps_card.right - sc(16), ..apps_card }, pal().dim, DT_LEFT);
