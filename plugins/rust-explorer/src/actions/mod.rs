@@ -240,6 +240,12 @@ pub(super) unsafe fn activate(h: HWND, p: PathBuf, is_dir: bool) {
         },
         _ => p,
     };
+    // A picture is data, not a program: one that kept the internet mark (downloaded, or taken out of a downloaded
+    // archive) makes the Photos viewer ask «Questo file proviene da un'origine attendibile?». Unblock it on open, as the
+    // Properties dialog does, so the picture opens directly; programs, scripts and documents keep their mark.
+    if is_pic(&p) {
+        let _ = zipx::mark::unblock(&p);
+    }
     let zip = (!is_dir && jobs::is_archive(&p) && p.is_file()).then(|| zip_open(desk(), zip_default_app()));
     if is_bin(&p) { let _ = std::process::Command::new(env::current_exe().unwrap_or_default()).arg("--bin").spawn(); }
     else if is_dir && desk() { folder::open_desk_folder(h, p) }

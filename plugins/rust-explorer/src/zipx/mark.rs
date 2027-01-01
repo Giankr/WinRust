@@ -23,6 +23,9 @@ pub(crate) fn of(archive: &Path) -> Option<String> {
 /// Not every disk can hold a mark (FAT, some network drives): the file is there without it then.
 pub(crate) fn put(file: &Path, mark: &str) { let _ = fs::write(stream(file), mark); }
 
+/// Removes the mark, as "Unblock" in the file's Properties does. True when a mark was there.
+pub(crate) fn unblock(file: &Path) -> bool { fs::remove_file(stream(file)).is_ok() }
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -45,6 +48,20 @@ mod tests {
         w.finish().unwrap();
     }
     fn mark(p: &Path) -> Option<String> { fs::read_to_string(stream(p)).ok() }
+
+    #[test]
+    fn unblock_removes_the_mark_and_leaves_the_picture_alone() {
+        let d = dir("unblock");
+        let f = d.0.join("photo.jpg");
+        fs::write(&f, "data").unwrap();
+        assert!(!unblock(&f)); // no mark to remove
+        put(&f, "[ZoneTransfer]\r\nZoneId=3\r\n");
+        assert!(mark(&f).is_some());
+        assert!(unblock(&f));
+        assert_eq!(mark(&f), None);
+        assert_eq!(fs::read(&f).unwrap(), b"data");
+        assert!(!unblock(&f)); // already clean
+    }
 
     #[test]
     fn files_from_a_downloaded_archive_are_marked_too() {
