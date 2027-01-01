@@ -25,7 +25,10 @@ pub enum Lang {
     /// full RTL mirroring is a separate change.
     Ar,
     Pl,
+    /// Italian.
+    It,
 }
+
 
 impl Lang {
     /// The name of the language in itself (for the switch button).
@@ -46,6 +49,7 @@ impl Lang {
             Lang::Uk => "Українська",
             Lang::Ar => "العربية",
             Lang::Pl => "Polski",
+            Lang::It => "Italiano",
         }
     }
     /// The language after this one: the switch button goes round them.
@@ -65,11 +69,12 @@ impl Lang {
             Lang::Ko => Lang::Uk,
             Lang::Uk => Lang::Ar,
             Lang::Ar => Lang::Pl,
-            Lang::Pl => Lang::En,
+            Lang::Pl => Lang::It,
+            Lang::It => Lang::En,
         }
     }
     fn code(self) -> &'static str {
-        ["en", "ru", "ja", "pt", "zh", "cs", "es", "de", "fr", "tr", "zh-TW", "ko", "uk", "ar", "pl"][self as usize]
+        ["en", "ru", "ja", "pt", "zh", "cs", "es", "de", "fr", "tr", "zh-TW", "ko", "uk", "ar", "pl", "it"][self as usize]
     }
     /// The language of a code or a lang.txt line (`en`, `ru`, `ja`, `pt`, `zh`, `uk`, `ar`, `pl`; `zh-CN`, `zh_CN`, `ar-SA`, and `ar_SA` work too).
     pub fn parse(s: &str) -> Lang {
@@ -91,6 +96,7 @@ impl Lang {
             Some("uk") => Lang::Uk,
             Some("ar") => Lang::Ar,
             Some("pl") => Lang::Pl,
+            Some("it") => Lang::It,
             _ => Lang::En,
         }
     }
