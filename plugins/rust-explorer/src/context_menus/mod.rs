@@ -254,6 +254,9 @@ pub(super) fn item_menu(h: HWND, dir: &Path, paths: &[PathBuf], at: Option<POINT
         extra.push((MENU_CALC_SIZE, calc_size_label()));
     }
     if matches!(paths, [p] if p.is_file()) { extra.push((MENU_CHECKSUM, checksum::label())); }
+    if matches!(paths, [p] if crate::actions::unblock::available(p)) {
+        extra.push((MENU_UNBLOCK, crate::actions::unblock::label()));
+    }
     let shell_extra: Vec<(u32, &str)> = if jobs::busy() || paths.iter().any(sh::is_portable) { Vec::new() } else {
         extra.iter().copied().filter(|&(id, _)| !matches!(id, MENU_SHORTCUT_DESKTOP | MENU_ZIP | MENU_TERM)).collect()
     };
@@ -310,6 +313,7 @@ pub(super) fn item_menu(h: HWND, dir: &Path, paths: &[PathBuf], at: Option<POINT
             if !items.is_empty() { folder_sizes(h, dir.to_path_buf(), items, None); }
         }
         Ok(sh::MenuChoice::Custom(MENU_CHECKSUM)) => checksum::start(paths[0].clone()),
+        Ok(sh::MenuChoice::Custom(MENU_UNBLOCK)) => crate::actions::unblock::run(h, &paths[0]),
         Ok(sh::MenuChoice::Custom(MENU_SHORTCUT)) => {
             let made = make_shortcuts(h, paths, dir);
             reload_then(h, move || if !desk() && !made.is_empty() { unsafe { select_paths(&made) } });

@@ -10,7 +10,7 @@ pub enum Item {
     Open, RunAs, Edit, RunPs, OpenTab, OpenWith, Wallpaper, Location,
     Cut, Copy, CopyPath, Share, Goto, Shortcut, SendToDesktop, Rename, Delete,
     Extract, Zip, Terminal, Code, Pin, StartPin, Label,
-    CalcSize, Checksum, Properties,
+    CalcSize, Checksum, Unblock, Properties,
 }
 
 /// Every built-in item in default display order.
@@ -18,7 +18,7 @@ pub const CATALOG: &[Item] = &[
     Item::Open, Item::RunAs, Item::Edit, Item::RunPs, Item::OpenTab, Item::OpenWith, Item::Wallpaper, Item::Location,
     Item::Cut, Item::Copy, Item::CopyPath, Item::Share, Item::Goto, Item::Shortcut, Item::SendToDesktop, Item::Rename, Item::Delete,
     Item::Extract, Item::Zip, Item::Terminal, Item::Code, Item::Pin, Item::StartPin, Item::Label,
-    Item::CalcSize, Item::Checksum, Item::Properties,
+    Item::CalcSize, Item::Checksum, Item::Unblock, Item::Properties,
 ];
 
 impl Item {
@@ -30,7 +30,7 @@ impl Item {
             Self::Goto => "goto", Self::Shortcut => "shortcut", Self::SendToDesktop => "send_to_desktop",
             Self::Rename => "rename", Self::Delete => "delete", Self::Extract => "extract", Self::Zip => "zip",
             Self::Terminal => "terminal", Self::Code => "code", Self::Pin => "pin", Self::StartPin => "start_pin",
-            Self::Label => "label", Self::CalcSize => "calc_size", Self::Checksum => "checksum", Self::Properties => "properties",
+            Self::Label => "label", Self::CalcSize => "calc_size", Self::Checksum => "checksum", Self::Unblock => "unblock", Self::Properties => "properties",
         }
     }
 
@@ -52,7 +52,7 @@ impl Item {
             Self::Code => tr!("common_lib.ctx_code"), Self::Pin => tr!("common_lib.ctx_pin"),
             Self::StartPin => tr!("common_lib.ctx_start_pin"), Self::Label => tr!("common_lib.ctx_label"),
             Self::CalcSize => tr!("common_lib.ctx_calc_size"), Self::Checksum => tr!("common_lib.ctx_checksum"),
-            Self::Properties => tr!("common_lib.ctx_properties"),
+            Self::Unblock => tr!("common_lib.ctx_unblock"), Self::Properties => tr!("common_lib.ctx_properties"),
         }
     }
 }
@@ -102,7 +102,7 @@ pub fn default_order() -> Vec<Entry> {
         Sep,
         B(Extract), B(Zip), B(Terminal), B(Code), B(Pin), B(StartPin), B(Label),
         Sep,
-        B(CalcSize), B(Checksum), B(Properties),
+        B(CalcSize), B(Checksum), B(Unblock), B(Properties),
     ]
 }
 
